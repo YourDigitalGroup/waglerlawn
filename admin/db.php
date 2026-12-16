@@ -53,6 +53,8 @@ function fourgeMigrate($pdo) {
     foreach ($pdo->query("PRAGMA table_info(users)") as $r) { $cols[] = $r['name']; }
     if (!in_array('first_name', $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN first_name TEXT");
     if (!in_array('last_name',  $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN last_name TEXT");
+    // The change id of the last shared-account password applied from the engine (fourgeApplyManagedPasswords in api.php).
+    if (!in_array('pw_rotation', $cols, true)) $pdo->exec("ALTER TABLE users ADD COLUMN pw_rotation TEXT");
 }
 
 function fourgeInitSchema($pdo) {
@@ -233,30 +235,62 @@ function fourgeDeleteSession($pdo, $token) {
     if ($token) $pdo->prepare("DELETE FROM sessions WHERE token=?")->execute([$token]);
 }
 
-// ── SECRET ENCRYPTION (libsodium) ────────────────────────────────────────────
-function fourgeKey() {
+// ── SECRET ENCRYPTION ────────────────────────────────────────────────────────
+// Prefers libsodium (secretbox); falls back to OpenSSL AES-256-GCM on hosts that
+// don't have the sodium extension (common on shared hosting). Blobs are tagged so
+// either can be read back: OpenSSL blobs are prefixed "osl:", sodium blobs keep
+// their original prefix-free format — so secrets written on a sodium host still
+// decrypt after an engine update, and vice-versa.
+function fourgePassphrase() {
     $cfg = fourgeConfig();
     $k = (string)($cfg['db_secret_key'] ?? '');
     if (strlen($k) < 16) {
         throw new Exception('db_secret_key is missing or too short in admin/config.secret.php (use a long random value).');
     }
-    // Derive a fixed 32-byte key from the configured passphrase.
-    return sodium_crypto_generichash($k, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
+    return $k;
+}
+function fourgeHasSodium() {
+    return function_exists('sodium_crypto_secretbox') && function_exists('sodium_crypto_generichash');
+}
+// Back-compat: some callers used fourgeKey() directly.
+function fourgeKey() {
+    return sodium_crypto_generichash(fourgePassphrase(), '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
 }
 
 function fourgeEncrypt($plain) {
-    $key = fourgeKey();
-    $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
-    $cipher = sodium_crypto_secretbox((string)$plain, $nonce, $key);
-    return base64_encode($nonce . $cipher);
+    $pass = fourgePassphrase();
+    if (fourgeHasSodium()) {
+        $key = sodium_crypto_generichash($pass, '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
+        $nonce = random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
+        return base64_encode($nonce . sodium_crypto_secretbox((string)$plain, $nonce, $key));
+    }
+    // Fallback: AES-256-GCM via OpenSSL (authenticated, like secretbox).
+    if (!function_exists('openssl_encrypt')) {
+        throw new Exception('This server has neither the libsodium nor the OpenSSL PHP extension enabled — enable one to store encrypted settings.');
+    }
+    $key = hash('sha256', $pass, true);
+    $iv = random_bytes(12); $tag = '';
+    $cipher = openssl_encrypt((string)$plain, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag, '', 16);
+    if ($cipher === false) throw new Exception('Encryption failed (OpenSSL AES-256-GCM unavailable).');
+    return 'osl:' . base64_encode($iv . $tag . $cipher);
 }
 
 function fourgeDecrypt($enc) {
-    $raw = base64_decode((string)$enc, true);
+    $enc = (string)$enc;
+    if (strncmp($enc, 'osl:', 4) === 0) {                       // OpenSSL AES-256-GCM blob
+        $raw = base64_decode(substr($enc, 4), true);
+        if ($raw === false || strlen($raw) < 28) return null;   // 12 iv + 16 tag (+ 0-len cipher ok)
+        $iv = substr($raw, 0, 12); $tag = substr($raw, 12, 16); $cipher = substr($raw, 28);
+        $plain = openssl_decrypt($cipher, 'aes-256-gcm', hash('sha256', fourgePassphrase(), true), OPENSSL_RAW_DATA, $iv, $tag);
+        return $plain === false ? null : $plain;
+    }
+    if (!fourgeHasSodium()) return null;                        // legacy sodium blob but no sodium here
+    $raw = base64_decode($enc, true);
     if ($raw === false || strlen($raw) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES) return null;
     $nonce = substr($raw, 0, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
     $cipher = substr($raw, SODIUM_CRYPTO_SECRETBOX_NONCEBYTES);
-    $plain = sodium_crypto_secretbox_open($cipher, $nonce, fourgeKey());
+    $key = sodium_crypto_generichash(fourgePassphrase(), '', SODIUM_CRYPTO_SECRETBOX_KEYBYTES);
+    $plain = sodium_crypto_secretbox_open($cipher, $nonce, $key);
     return $plain === false ? null : $plain;
 }
 
@@ -276,6 +310,71 @@ function fourgeSecretPolicy() {
         'mg_api_key'    => 3,
         'mg_from'       => 3,
         'mg_notify_to'  => 3,
+        // GoHighLevel Private Integration Token — Super Admin and above. Stored
+        // encrypted (server-side only) and never returned to the browser; the
+        // server uses it to push form leads into GHL.
+        'ghl_token'     => 3,
+        // 44i SEO-platform deploy-package endpoint key — Super Admin and above.
+        // Bearer token the platform presents to POST a deploy package. Stored
+        // encrypted server-side; never written into data/site.json (that file is
+        // publicly readable).
+        'seo_pkg_token' => 3,
+        // Blog Sync — Super Admin and above. Bearer token an external scheduler
+        // presents to trigger this site's blog_sync_tick without a login
+        // session. Its own dedicated secret (not seo_pkg_token or the blanket
+        // API_TOKEN) so it can be issued/rotated/revoked independently — a
+        // leak only affects this one feature, not deploy packages or every
+        // other token-gated action.
+        'blog_sync_token' => 3,
+        // Google Places API key for the reviews plugin — Super Admin and above.
+        // Encrypted server-side and never returned to the browser: the key is
+        // billable, and data/site.json is publicly readable so it cannot live
+        // there. Only the server ever calls Google with it.
+        'google_places_key' => 3,
+        // 44i Targeted Landing Page feed — Super Admin and above. The endpoint
+        // URL is not a secret and IS handed back to the browser so it can be
+        // seen and edited; the access key is the whole lock on that feed, so it
+        // is status-only and never leaves the server. Anyone holding the key can
+        // read the client TLP roster, which is why it cannot live in
+        // data/site.json (publicly readable) or in the admin's page source.
+        'tlp_url' => 3,
+        'tlp_key' => 3,
+        // Fleet Dashboard (44 Interactive's own cross-site status board) — Super
+        // Admin and above. Same shape as tlp_url/tlp_key: the address is not a
+        // secret and IS handed back to the browser so it can be seen and edited;
+        // the report key authenticates this site to the dashboard and is
+        // status-only, never returned once saved.
+        'fleet_url' => 3,
+        'fleet_key' => 3,
+        // Custom AI endpoint (self-hosted / OpenAI-compatible) — Architect only,
+        // same tier as claude_key: this is an alternative to it, tried first
+        // when all three of these are set, so it carries the same server-side
+        // AI-proxy risk. The endpoint URL and model name are not secrets and
+        // ARE handed back to the browser; the key is status-only and never
+        // returned once saved, same split as every other url/key pair above.
+        'ai_endpoint_url'   => 4,
+        'ai_endpoint_key'   => 4,
+        'ai_endpoint_model' => 4,
+        // Ask Fourge (1.14.188): set up on the Fourge hub and shared with every
+        // site through it (ai_hub_ask). Architect only, like the endpoint above; the key is status-only.
+        // Saved from Settings → Ask Fourge (ai_models ask_save), which checks the address.
+        'ask_fourge_url'   => 4,
+        'ask_fourge_key'   => 4,
+        'ask_fourge_model' => 4,
+        // Form captcha secret keys — Admin and above, the people who manage
+        // Plugins. They used to sit in data/site.json, which every visitor can
+        // download; the public site key stays there, the secret lives here
+        // (cmsCaptchaSecret / fourgeCaptchaSecretsOut in api.php).
+        'recaptcha_secret' => 2,
+        'hcaptcha_secret'  => 2,
+        // Website chat (Chatbot, 1.14.173). The Google AI (Gemini) key answers
+        // chats on a Gemini model and draws the chat's avatar — Super Admin, like
+        // the CRM token: it's billable, so status-only, never returned once saved.
+        // Where the transcripts go (the client's addresses) — Admin and above; not
+        // a secret, so it IS handed back to be seen and edited, but it's kept here
+        // rather than in data/chat.json, which every visitor downloads.
+        'gemini_key'         => 3,
+        'chat_transcript_to' => 2,
     ];
 }
 
@@ -290,6 +389,20 @@ function fourgeGetSecret($pdo, $name) {
     $row = $st->fetch();
     if (!$row) return null;
     return fourgeDecrypt($row['value_enc']);
+}
+
+// Secrets that may also be set in config.secret.php, e.g. written there by the
+// Devlinks tool when it creates a dev site. A value saved in Settings (the
+// database) always wins; the config value only fills in when none is saved.
+function fourgeConfigSecretNames() { return ['github_pat']; }
+
+function fourgeGetSecretOrConfig($pdo, $name) {
+    $val = fourgeGetSecret($pdo, $name);
+    if (($val === null || $val === '') && in_array($name, fourgeConfigSecretNames(), true)) {
+        $cfg = fourgeConfig()[$name] ?? '';
+        if (is_string($cfg) && $cfg !== '') return $cfg;
+    }
+    return $val;
 }
 
 function fourgeSetSecret($pdo, $name, $plain, $by = '') {

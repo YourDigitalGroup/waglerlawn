@@ -28,7 +28,44 @@
   function loadPrefs() { try { return JSON.parse(localStorage.getItem(PREFS) || '{}'); } catch (e) { return {}; } }
   function savePrefs(p) { try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/"/g, '&quot;'); }
+  // The accent color can be an rgba() value now that the CMS picker has an
+  // opacity slider, so a faint tint of it can no longer be made by appending
+  // an alpha pair to a hex string ('rgba(...)14' is not a color). Parse the
+  // value and build the tint properly, whichever form it arrives in.
+  function tint(c, a) {
+    c = String(c == null ? '' : c).trim();
+    var m = c.match(/^#?([0-9a-f]{3,8})$/i), r, g, b, base = 1;
+    if (m) {
+      var h = m[1];
+      if (h.length === 3 || h.length === 4) h = h.split('').map(function (x) { return x + x; }).join('');
+      if (h.length === 8) { base = parseInt(h.slice(6, 8), 16) / 255; h = h.slice(0, 6); }
+      if (h.length !== 6) return 'rgba(0,0,0,' + a + ')';
+      r = parseInt(h.slice(0, 2), 16); g = parseInt(h.slice(2, 4), 16); b = parseInt(h.slice(4, 6), 16);
+    } else {
+      var p = c.match(/^rgba?\(\s*([0-9.]+)[\s,]+([0-9.]+)[\s,]+([0-9.]+)(?:[\s,\/]+([0-9.]+))?\s*\)$/i);
+      if (!p) return 'rgba(0,0,0,' + a + ')';
+      r = Math.round(+p[1]); g = Math.round(+p[2]); b = Math.round(+p[3]);
+      if (p[4] != null) base = parseFloat(p[4]);
+    }
+    if (!isFinite(base)) base = 1;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + (Math.round(a * base * 1000) / 1000) + ')';
+  }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  // The accent as an opaque #rrggbb (its alpha dropped), or '' when it isn't a color.
+  function solid(c) {
+    var t = tint(c, 1).match(/^rgba\((\d+),(\d+),(\d+),/);
+    if (!t || String(c == null ? '' : c).trim() === '') return '';
+    return '#' + [t[1], t[2], t[3]].map(function (v) { v = clamp(+v, 0, 255); return (v < 16 ? '0' : '') + v.toString(16); }).join('');
+  }
+  function contrast(a, b) {
+    var L = function (h) {
+      var v = [1, 3, 5].map(function (i) { var x = parseInt(h.slice(i, i + 2), 16) / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+      return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    };
+    var x = L(a), y = L(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+  function darker(h, f) { return '#' + [1, 3, 5].map(function (i) { var v = Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - f)); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
 
   ready(function () {
     fetch(CFG_URL, { cache: 'no-store' })
@@ -61,11 +98,64 @@
               'mid-right': 'top:50%;right:20px;transform:translateY(-50%)' };
     return p[position] || p['bottom-right'];
   }
-  function panelAnchor(position) { return position.indexOf('left') !== -1 ? 'left:0' : 'right:0'; }
+  // The panel opens beside its button, never over it (1.14.187): lined up with the button's
+  // edge, 12px past it (the 48px button sits 20px in, so 80px), or beside it when the button
+  // is half-way up a side. Until 1.14.186 it opened 64px up, 4px into a 68px-tall button's
+  // reach, flush against the window's edge.
+  var PANEL_OFF = 80;
+  function panelAnchor(position) {
+    var side = position.indexOf('left') !== -1 ? 'left' : 'right';
+    return position.indexOf('mid') === 0 ? side + ':' + PANEL_OFF + 'px;max-width:calc(100vw - ' + (PANEL_OFF + 20) + 'px)' : side + ':20px';
+  }
   function panelVert(position) {
-    if (position.indexOf('top') === 0) return 'top:64px';
+    if (position.indexOf('top') === 0) return 'top:' + PANEL_OFF + 'px';
     if (position.indexOf('mid') === 0) return 'top:50%;transform:translateY(-50%)';
-    return 'bottom:64px';
+    return 'bottom:' + PANEL_OFF + 'px';
+  }
+  function panelAnchorEdge(position) {
+    if (position.indexOf('top') === 0) return 'top';
+    if (position.indexOf('mid') === 0) return 'mid';
+    return 'bottom';
+  }
+
+  // ── KEEP THE PANEL INSIDE THE WINDOW ────────────────────────────────────
+  // The panel is anchored to one edge and grows away from it, so its height is
+  // capped to the room between that anchor and the opposite edge of the
+  // VISIBLE window. A fixed "100vh − 96px" cap assumed the panel always sat
+  // 64px from the bottom: lifted above a reCAPTCHA badge (see below), or on a
+  // short or phone-sized window, it ran past the top of the screen and its
+  // header and first rows could never be reached. Measured from the real
+  // viewport (window.innerHeight — 100vh is taller than the visible area on
+  // phones with the address bar shown) and the panel's own offset, again
+  // whenever either changes; anything taller scrolls inside the panel.
+  var FIT_GAP = 12;
+  function fitPanel(pnl) {
+    if (!pnl) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    if (!vh) return;
+    var off, room;
+    if (pnl.getAttribute('data-anchor') === 'mid') room = vh - FIT_GAP * 2;
+    else {
+      off = parseFloat(pnl.getAttribute('data-anchor') === 'top' ? pnl.style.top : pnl.style.bottom);
+      if (!isFinite(off)) off = PANEL_OFF;
+      room = vh - off - FIT_GAP;
+    }
+    // max-height is a content-box measure unless the panel is border-box, so
+    // its own padding and borders would otherwise push the edge back out.
+    try {
+      var cs = window.getComputedStyle(pnl);
+      if (cs.boxSizing !== 'border-box') {
+        room -= (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0)
+              + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+      }
+    } catch (e) {}
+    pnl.style.maxHeight = Math.max(120, Math.round(room)) + 'px';
+  }
+  function fitOnChange(pnl) {
+    var again = function () { fitPanel(pnl); };
+    window.addEventListener('resize', again);
+    window.addEventListener('orientationchange', again);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', again);
   }
 
   // reCAPTCHA drops a floating badge into a bottom corner (default bottom-right).
@@ -78,7 +168,7 @@
     var wantRight = position.indexOf('right') !== -1;
     function apply() {
       var badge = document.querySelector('.grecaptcha-badge');
-      if (!badge) { btn.style.bottom = '20px'; if (pnl) pnl.style.bottom = '64px'; return false; }
+      if (!badge) { btn.style.bottom = '20px'; if (pnl) { pnl.style.bottom = PANEL_OFF + 'px'; fitPanel(pnl); } return false; }
       var r = badge.getBoundingClientRect();
       if (!r.width || !r.height) return false;              // in the DOM but not laid out yet — keep waiting
       var badgeOnRight = (r.left + r.width / 2) > (window.innerWidth / 2);
@@ -86,7 +176,7 @@
       // they don't overlap and we leave the widget where the site placed it.
       var b = (badgeOnRight === wantRight) ? Math.max(20, Math.round(window.innerHeight - r.top) + 10) : 20;
       btn.style.bottom = b + 'px';
-      if (pnl) pnl.style.bottom = (b + 44) + 'px';          // panel opens just above the button (matches the 20→64 default)
+      if (pnl) { pnl.style.bottom = (b + PANEL_OFF - 20) + 'px'; fitPanel(pnl); }   // panel opens 12px above the button (as the 20→80 default) and is re-fitted to the room left above it
       return true;                                          // measured — final decision made
     }
     if (apply()) return;
@@ -160,12 +250,14 @@
       style(cfg)
       + '<button type="button" class="adaptify-launch" aria-label="Accessibility options" aria-expanded="false" '
       + 'style="' + posStyle(cfg.position) + ';background:' + esc(cfg.color) + '">' + manIcon(cfg.iconColor) + '</button>'
-      + '<div class="adaptify-panel" role="dialog" aria-label="Accessibility menu" style="' + panelAnchor(cfg.position) + ';' + panelVert(cfg.position) + '">'
+      + '<div class="adaptify-panel" role="dialog" aria-label="Accessibility menu" data-anchor="' + panelAnchorEdge(cfg.position) + '" style="' + panelAnchor(cfg.position) + ';' + panelVert(cfg.position) + '">'
       + '  <div class="adaptify-head"><span>Accessibility</span>'
       + '    <button type="button" class="adaptify-x" aria-label="Close">&times;</button></div>'
+      + '  <div class="adaptify-scroll">'
       + '  <div class="adaptify-body">' + content + color + nav + '</div>'
       + '  <button type="button" class="adaptify-reset" data-act="reset">Reset all settings</button>'
       + '  <div class="adaptify-credit">Accessibility by ADAptify</div>'
+      + '  </div>'
       + '</div>';
     // Append to <html> (a sibling of <body>), NOT into <body>. Every visitor
     // effect is scoped to `body`, so a sibling widget can never be recolored,
@@ -176,7 +268,10 @@
 
     var btn = root.querySelector('.adaptify-launch');
     var pnl = root.querySelector('.adaptify-panel');
-    function setOpen(o) { pnl.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    var scroller = root.querySelector('.adaptify-scroll');
+    function setOpen(o) { if (o) fitPanel(pnl); pnl.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    // a line under the header once the list has scrolled under it
+    scroller.addEventListener('scroll', function () { pnl.classList.toggle('adaptify-scrolled', scroller.scrollTop > 2); }, { passive: true });
     btn.addEventListener('click', function () { setOpen(!pnl.classList.contains('open')); });
     root.querySelector('.adaptify-x').addEventListener('click', function () { setOpen(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
@@ -186,6 +281,7 @@
     });
 
     applyAll(prefs); reflect(root, prefs);
+    fitPanel(pnl); fitOnChange(pnl);
     avoidRecaptcha(btn, pnl, cfg.position);
   }
 
@@ -366,14 +462,31 @@
   }
 
   function style(cfg) {
+    // the scrollbar's thumb: the widget's color where it stands out from its rail (3:1, WCAG 1.4.11), else a dark grey
+    var RAIL = '#efede8', acc = solid(cfg.color);
+    var thumb = acc && contrast(acc, RAIL) >= 3 ? acc : '#5f5f5f', thumbOn = darker(thumb, .22);
     var bigCursor = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l16 8-7 2-2 7z' fill='black' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E\") 4 4, auto";
     return '<style id="adaptify-style">'
       + '#adaptify-root{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}'
       + '.adaptify-launch{position:fixed;z-index:2147483600;width:48px;height:48px;border:0;border-radius:50%;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}'
       + '.adaptify-launch:hover{transform:scale(1.08)}.adaptify-launch:focus-visible{outline:3px solid #fff;outline-offset:2px}'
-      + '.adaptify-panel{position:fixed;z-index:2147483600;width:332px;max-width:calc(100vw - 24px);max-height:calc(100vh - 96px);overflow:auto;background:#fff!important;color:#1a1a1a!important;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.32);padding:14px;display:none}'
-      + '.adaptify-panel.open{display:block}'
-      + '.adaptify-head{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;margin-bottom:10px;color:#1a1a1a!important}'
+      // the panel is a card that keeps its rounded corners: its header stays put and the rest scrolls
+      // inside it (1.14.187; the page's own grey scrollbar used to sit on the card's edge)
+      + '.adaptify-panel{position:fixed;box-sizing:border-box;z-index:2147483600;width:332px;max-width:calc(100vw - 40px);max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow:hidden;background:#fff!important;color:#1a1a1a!important;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.32);padding:0;display:none;flex-direction:column}'
+      + '.adaptify-panel.open{display:flex}'
+      + '.adaptify-head{flex:none;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;padding:14px 14px 10px;color:#1a1a1a!important;border-bottom:1px solid transparent;transition:border-color .15s,box-shadow .15s}'
+      + '.adaptify-panel.adaptify-scrolled .adaptify-head{border-bottom-color:#ececec!important;box-shadow:0 8px 12px -12px rgba(0,0,0,.45)}'
+      + '.adaptify-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 14px 14px;scrollbar-gutter:stable}'
+      // its scrollbar: in a gutter of its own inside the card (never over the buttons or past the corners),
+      // a rounded thumb that stands out from its rail, wider and darker under the pointer
+      + '.adaptify-scroll::-webkit-scrollbar{width:16px}'
+      + '.adaptify-scroll::-webkit-scrollbar-button{display:none;width:0;height:0}'
+      + '.adaptify-scroll::-webkit-scrollbar-track{background:' + RAIL + ';border:6px solid #fff;border-radius:8px;margin:2px 0 14px}'
+      + '.adaptify-scroll::-webkit-scrollbar-thumb{background:' + thumb + ';border:4px solid #fff;border-radius:8px;min-height:44px}'
+      + '.adaptify-scroll::-webkit-scrollbar-thumb:hover,.adaptify-scroll::-webkit-scrollbar-thumb:active{background:' + thumbOn + ';border-width:3px}'
+      + '@supports not selector(::-webkit-scrollbar){.adaptify-scroll{scrollbar-width:thin;scrollbar-color:' + thumb + ' ' + RAIL + '}}'
+      // Windows' high contrast modes: the system's own colors, so the bar never disappears
+      + '@media (forced-colors:active){.adaptify-scroll::-webkit-scrollbar-thumb{background:CanvasText}.adaptify-scroll::-webkit-scrollbar-track{background:Canvas}.adaptify-scroll{scrollbar-color:CanvasText Canvas}}'
       + '.adaptify-x{border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:#666!important}'
       + '.adaptify-sec{margin-bottom:12px}'
       + '.adaptify-sec-h{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a!important;margin:6px 0 8px;border-top:1px solid #eee;padding-top:10px}'
@@ -384,7 +497,7 @@
       + '.adaptify-tg{display:flex;align-items:center;gap:7px;text-align:left;border:1px solid #e3e0da!important;background:#faf9f7!important;border-radius:9px;padding:9px 10px;font-size:12px;font-weight:600;color:#333!important;cursor:pointer;min-height:40px}'
       + '.adaptify-tg:hover{border-color:#bbb!important}'
       + '.adaptify-tg-dot{width:9px;height:9px;border-radius:50%;background:#ccc!important;flex-shrink:0}'
-      + '.adaptify-tg.on{background:' + esc(cfg.color) + '14!important;border-color:' + esc(cfg.color) + '!important;color:#1a1a1a!important}'
+      + '.adaptify-tg.on{background:' + tint(cfg.color, 0.08) + '!important;border-color:' + esc(cfg.color) + '!important;color:#1a1a1a!important}'
       + '.adaptify-tg.on .adaptify-tg-dot{background:' + esc(cfg.color) + '!important}'
       + '.adaptify-step{border:1px solid #ececec!important;border-radius:9px;padding:8px 10px;margin-top:8px;background:#fcfcfb!important}'
       + '.adaptify-step-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:#333!important;margin-bottom:6px}'
