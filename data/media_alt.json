@@ -1,3 +1,16 @@
 {
-    "cron_at": 1797462435
+    "cron_at": 1797462435,
+    "last_at": 1797462436,
+    "last": {
+        "via": "cron",
+        "ran_at": "2026-12-16T23:07:16+00:00",
+        "written": 0,
+        "decorative": 0,
+        "failed": 0,
+        "remaining": 0,
+        "pages": 0,
+        "pageImages": 0,
+        "posts": 0
+    },
+    "last_full": 1797462436
 }
