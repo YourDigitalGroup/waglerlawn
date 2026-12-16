@@ -1,1010 +1,659 @@
 [
-  {
-    "name": "design-inspiration-wagler.jpg",
-    "path": "uploads/design-inspiration-wagler.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/design-inspiration-wagler.jpg",
-    "type": "image",
-    "size": 692629,
-    "ext": "jpg",
-    "alt": ""
-  },
-  {
-    "name": "wagler-hero-1.jpg",
-    "path": "images/wagler-hero-1.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-hero-1.jpg",
-    "type": "image",
-    "size": 688377,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-hero-1.jpg",
-    "path": "uploads/wagler-hero-1.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-hero-1.jpg",
-    "type": "image",
-    "size": 688377,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-hero-2.jpg",
-    "path": "images/wagler-hero-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-hero-2.jpg",
-    "type": "image",
-    "size": 645744,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-hero-2-85db2811.jpg",
-    "path": "uploads/images/wagler-hero-2-85db2811.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-hero-2-85db2811.jpg",
-    "type": "image",
-    "size": 645744,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-hero-2.jpg",
-    "path": "uploads/images/wagler-hero-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-hero-2.jpg",
-    "type": "image",
-    "size": 645744,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-logo.png",
-    "path": "images/wagler-logo.png",
-    "url": "https://waglerlawnequipment.com/images/wagler-logo.png",
-    "type": "image",
-    "size": 601902,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-lawn-equipment-logo-22d3ffa0.png",
-    "path": "uploads/wagler-lawn-equipment-logo-22d3ffa0.png",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-lawn-equipment-logo-22d3ffa0.png",
-    "type": "image",
-    "size": 601902,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-lawn-equipment-logo.png",
-    "path": "uploads/wagler-lawn-equipment-logo.png",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-lawn-equipment-logo.png",
-    "type": "image",
-    "size": 601902,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-repair-2.jpg",
-    "path": "images/wagler-repair-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-repair-2.jpg",
-    "type": "image",
-    "size": 351412,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-2-4ca6e23d.jpg",
-    "path": "uploads/images/wagler-repair-2-4ca6e23d.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-2-4ca6e23d.jpg",
-    "type": "image",
-    "size": 351412,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-2.jpg",
-    "path": "uploads/images/wagler-repair-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-2.jpg",
-    "type": "image",
-    "size": 351412,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-3.jpg",
-    "path": "images/wagler-repair-3.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-repair-3.jpg",
-    "type": "image",
-    "size": 339464,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-3-36984e60.jpg",
-    "path": "uploads/images/wagler-repair-3-36984e60.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-3-36984e60.jpg",
-    "type": "image",
-    "size": 339464,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-3.jpg",
-    "path": "uploads/images/wagler-repair-3.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-3.jpg",
-    "type": "image",
-    "size": 339464,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-leaf-blower-2.jpg",
-    "path": "images/wagler-leaf-blower-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-leaf-blower-2.jpg",
-    "type": "image",
-    "size": 330351,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-leaf-blower-2-58e42fa6.jpg",
-    "path": "uploads/images/wagler-leaf-blower-2-58e42fa6.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-leaf-blower-2-58e42fa6.jpg",
-    "type": "image",
-    "size": 330351,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-leaf-blower-2.jpg",
-    "path": "uploads/images/wagler-leaf-blower-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-leaf-blower-2.jpg",
-    "type": "image",
-    "size": 330351,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-1.jpg",
-    "path": "images/wagler-repair-1.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-repair-1.jpg",
-    "type": "image",
-    "size": 329471,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-1-d8641208.jpg",
-    "path": "uploads/images/wagler-repair-1-d8641208.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-1-d8641208.jpg",
-    "type": "image",
-    "size": 329471,
-    "ext": "jpg",
-    "alt": "A repair of mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-repair-1.jpg",
-    "path": "uploads/images/wagler-repair-1.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-1.jpg",
-    "type": "image",
-    "size": 329471,
-    "ext": "jpg",
-    "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-service-desk.jpg",
-    "path": "images/wagler-service-desk.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-service-desk.jpg",
-    "type": "image",
-    "size": 314326,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-service-desk.jpg",
-    "path": "uploads/wagler-service-desk.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-service-desk.jpg",
-    "type": "image",
-    "size": 314326,
-    "ext": "jpg",
-    "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-riding-mowers.jpg",
-    "path": "images/wagler-riding-mowers.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-riding-mowers.jpg",
-    "type": "image",
-    "size": 298173,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-riding-mowers-27361dd6.jpg",
-    "path": "uploads/images/wagler-riding-mowers-27361dd6.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-riding-mowers-27361dd6.jpg",
-    "type": "image",
-    "size": 298173,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-riding-mowers.jpg",
-    "path": "uploads/images/wagler-riding-mowers.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-riding-mowers.jpg",
-    "type": "image",
-    "size": 298173,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-batteries.jpg",
-    "path": "images/wagler-batteries.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-batteries.jpg",
-    "type": "image",
-    "size": 295591,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-batteries-208cabe6.jpg",
-    "path": "uploads/images/wagler-batteries-208cabe6.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-batteries-208cabe6.jpg",
-    "type": "image",
-    "size": 295591,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-batteries.jpg",
-    "path": "uploads/images/wagler-batteries.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-batteries.jpg",
-    "type": "image",
-    "size": 295591,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-chainsaws-shelf.jpg",
-    "path": "images/wagler-chainsaws-shelf.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-chainsaws-shelf.jpg",
-    "type": "image",
-    "size": 292876,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-chainsaws-70bccfea.jpg",
-    "path": "uploads/images/wagler-chainsaws-70bccfea.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-chainsaws-70bccfea.jpg",
-    "type": "image",
-    "size": 292876,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-chainsaws.jpg",
-    "path": "uploads/images/wagler-chainsaws.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-chainsaws.jpg",
-    "type": "image",
-    "size": 292876,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-riding-mowers-2.jpg",
-    "path": "images/wagler-riding-mowers-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-riding-mowers-2.jpg",
-    "type": "image",
-    "size": 283141,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-riding-mowers-2-f648813f.jpg",
-    "path": "uploads/images/wagler-riding-mowers-2-f648813f.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-riding-mowers-2-f648813f.jpg",
-    "type": "image",
-    "size": 283141,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-riding-mowers-2.jpg",
-    "path": "uploads/images/wagler-riding-mowers-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-riding-mowers-2.jpg",
-    "type": "image",
-    "size": 283141,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-2.jpg",
-    "path": "images/wagler-trimmers-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-trimmers-2.jpg",
-    "type": "image",
-    "size": 281682,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-2-3f199acf.jpg",
-    "path": "uploads/images/wagler-trimmers-2-3f199acf.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-2-3f199acf.jpg",
-    "type": "image",
-    "size": 281682,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-2.jpg",
-    "path": "uploads/images/wagler-trimmers-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-2.jpg",
-    "type": "image",
-    "size": 281682,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-parts.jpg",
-    "path": "images/wagler-parts.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-parts.jpg",
-    "type": "image",
-    "size": 280038,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-parts-e934224a.jpg",
-    "path": "uploads/images/wagler-parts-e934224a.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-parts-e934224a.jpg",
-    "type": "image",
-    "size": 280038,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-parts.jpg",
-    "path": "uploads/images/wagler-parts.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-parts.jpg",
-    "type": "image",
-    "size": 280038,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "draw-13e15f5f-2cbc-45db-93a4-33435d11bff7.png",
-    "path": "uploads/draw-13e15f5f-2cbc-45db-93a4-33435d11bff7.png",
-    "url": "https://waglerlawnequipment.com/uploads/draw-13e15f5f-2cbc-45db-93a4-33435d11bff7.png",
-    "type": "image",
-    "size": 276250,
-    "ext": "png",
-    "alt": ""
-  },
-  {
-    "name": "draw-3ef2e080-46b1-4258-9029-646c2f172b98.png",
-    "path": "uploads/draw-3ef2e080-46b1-4258-9029-646c2f172b98.png",
-    "url": "https://waglerlawnequipment.com/uploads/draw-3ef2e080-46b1-4258-9029-646c2f172b98.png",
-    "type": "image",
-    "size": 273881,
-    "ext": "png",
-    "alt": ""
-  },
-  {
-    "name": "draw-494244c1-2436-4cc5-addc-95cbc4f7af62.png",
-    "path": "uploads/draw-494244c1-2436-4cc5-addc-95cbc4f7af62.png",
-    "url": "https://waglerlawnequipment.com/uploads/draw-494244c1-2436-4cc5-addc-95cbc4f7af62.png",
-    "type": "image",
-    "size": 273881,
-    "ext": "png",
-    "alt": ""
-  },
-  {
-    "name": "draw-674ee0af-7d70-45d0-8255-d87ac3701355.png",
-    "path": "uploads/draw-674ee0af-7d70-45d0-8255-d87ac3701355.png",
-    "url": "https://waglerlawnequipment.com/uploads/draw-674ee0af-7d70-45d0-8255-d87ac3701355.png",
-    "type": "image",
-    "size": 269419,
-    "ext": "png",
-    "alt": ""
-  },
-  {
-    "name": "wagler-chainsaws.jpg",
-    "path": "images/wagler-chainsaws.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-chainsaws.jpg",
-    "type": "image",
-    "size": 265601,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-chainsaws-2.jpg",
-    "path": "uploads/wagler-chainsaws-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-chainsaws-2.jpg",
-    "type": "image",
-    "size": 265601,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-3.jpg",
-    "path": "images/wagler-trimmers-3.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-trimmers-3.jpg",
-    "type": "image",
-    "size": 253047,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-3-1cf57374.jpg",
-    "path": "uploads/images/wagler-trimmers-3-1cf57374.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-3-1cf57374.jpg",
-    "type": "image",
-    "size": 253047,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-3.jpg",
-    "path": "uploads/images/wagler-trimmers-3.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-3.jpg",
-    "type": "image",
-    "size": 253047,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers.jpg",
-    "path": "images/wagler-trimmers.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-trimmers.jpg",
-    "type": "image",
-    "size": 252368,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers-1d0d2b48.jpg",
-    "path": "uploads/images/wagler-trimmers-1d0d2b48.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-1d0d2b48.jpg",
-    "type": "image",
-    "size": 252368,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-trimmers.jpg",
-    "path": "uploads/images/wagler-trimmers.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers.jpg",
-    "type": "image",
-    "size": 252368,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-parts-2.jpg",
-    "path": "images/wagler-parts-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-parts-2.jpg",
-    "type": "image",
-    "size": 252255,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-parts-2-e859f376.jpg",
-    "path": "uploads/images/wagler-parts-2-e859f376.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-parts-2-e859f376.jpg",
-    "type": "image",
-    "size": 252255,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-parts-2.jpg",
-    "path": "uploads/images/wagler-parts-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-parts-2.jpg",
-    "type": "image",
-    "size": 252255,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-leaf-blowers.jpg",
-    "path": "images/wagler-leaf-blowers.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-leaf-blowers.jpg",
-    "type": "image",
-    "size": 246231,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-leaf-blowers.jpg",
-    "path": "uploads/wagler-leaf-blowers.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-leaf-blowers.jpg",
-    "type": "image",
-    "size": 246231,
-    "ext": "jpg",
-    "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "grass-element.png",
-    "path": "images/grass-element.png",
-    "url": "https://waglerlawnequipment.com/images/grass-element.png",
-    "type": "image",
-    "size": 244438,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "grass-element.png",
-    "path": "uploads/grass-element.png",
-    "url": "https://waglerlawnequipment.com/uploads/grass-element.png",
-    "type": "image",
-    "size": 244438,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-logo-reverse.png",
-    "path": "images/wagler-logo-reverse.png",
-    "url": "https://waglerlawnequipment.com/images/wagler-logo-reverse.png",
-    "type": "image",
-    "size": 229508,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-lawn-equipment-logo-reverse.png",
-    "path": "uploads/wagler-lawn-equipment-logo-reverse.png",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-lawn-equipment-logo-reverse.png",
-    "type": "image",
-    "size": 229508,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-belts.jpg",
-    "path": "images/wagler-belts.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-belts.jpg",
-    "type": "image",
-    "size": 222423,
-    "ext": "jpg",
-    "alt": "Repair tools of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-belts-f7cc787d.jpg",
-    "path": "uploads/images/wagler-belts-f7cc787d.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-belts-f7cc787d.jpg",
-    "type": "image",
-    "size": 222423,
-    "ext": "jpg",
-    "alt": "Repair tools of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-belts.jpg",
-    "path": "uploads/images/wagler-belts.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-belts.jpg",
-    "type": "image",
-    "size": 222423,
-    "ext": "jpg",
-    "alt": "Repair tools of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-content.pdf",
-    "path": "uploads/wagler-content.pdf",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-content.pdf",
-    "type": "doc",
-    "size": 218008,
-    "ext": "pdf",
-    "alt": ""
-  },
-  {
-    "name": "wagler-generators.jpg",
-    "path": "images/wagler-generators.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-generators.jpg",
-    "type": "image",
-    "size": 217204,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-generators-5ffdd818.jpg",
-    "path": "uploads/images/wagler-generators-5ffdd818.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-generators-5ffdd818.jpg",
-    "type": "image",
-    "size": 217204,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-generators.jpg",
-    "path": "uploads/images/wagler-generators.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-generators.jpg",
-    "type": "image",
-    "size": 217204,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "draw-8cf586bd-7787-44e9-976f-01c9c4a831ee.png",
-    "path": "uploads/draw-8cf586bd-7787-44e9-976f-01c9c4a831ee.png",
-    "url": "https://waglerlawnequipment.com/uploads/draw-8cf586bd-7787-44e9-976f-01c9c4a831ee.png",
-    "type": "image",
-    "size": 197694,
-    "ext": "png",
-    "alt": ""
-  },
-  {
-    "name": "wagler-generators-2.jpg",
-    "path": "images/wagler-generators-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-generators-2.jpg",
-    "type": "image",
-    "size": 196295,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-generators-2-95abb848.jpg",
-    "path": "uploads/images/wagler-generators-2-95abb848.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-generators-2-95abb848.jpg",
-    "type": "image",
-    "size": 196295,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-generators-2.jpg",
-    "path": "uploads/images/wagler-generators-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-generators-2.jpg",
-    "type": "image",
-    "size": 196295,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-oil.jpg",
-    "path": "images/wagler-oil.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-oil.jpg",
-    "type": "image",
-    "size": 184771,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-oil-e436a0d5.jpg",
-    "path": "uploads/images/wagler-oil-e436a0d5.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-oil-e436a0d5.jpg",
-    "type": "image",
-    "size": 184771,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-oil.jpg",
-    "path": "uploads/images/wagler-oil.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-oil.jpg",
-    "type": "image",
-    "size": 184771,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-exterior-2.jpg",
-    "path": "images/wagler-exterior-2.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-exterior-2.jpg",
-    "type": "image",
-    "size": 184206,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-exterior-2-75aefa88.jpg",
-    "path": "uploads/images/wagler-exterior-2-75aefa88.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-exterior-2-75aefa88.jpg",
-    "type": "image",
-    "size": 184206,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-exterior-2.jpg",
-    "path": "uploads/images/wagler-exterior-2.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-exterior-2.jpg",
-    "type": "image",
-    "size": 184206,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-lawn-mowers.jpg",
-    "path": "images/wagler-lawn-mowers.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-lawn-mowers.jpg",
-    "type": "image",
-    "size": 169382,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-lawn-mowers-303178c0.jpg",
-    "path": "uploads/images/wagler-lawn-mowers-303178c0.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-lawn-mowers-303178c0.jpg",
-    "type": "image",
-    "size": 169382,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-lawn-mowers.jpg",
-    "path": "uploads/images/wagler-lawn-mowers.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-lawn-mowers.jpg",
-    "type": "image",
-    "size": 169382,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-kawasaki-sign.jpg",
-    "path": "images/wagler-kawasaki-sign.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-kawasaki-sign.jpg",
-    "type": "image",
-    "size": 165200,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-kawasaki-sign-203d9f96.jpg",
-    "path": "uploads/images/wagler-kawasaki-sign-203d9f96.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-kawasaki-sign-203d9f96.jpg",
-    "type": "image",
-    "size": 165200,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-kawasaki-sign.jpg",
-    "path": "uploads/images/wagler-kawasaki-sign.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/wagler-kawasaki-sign.jpg",
-    "type": "image",
-    "size": 165200,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-sign-exterior.jpg",
-    "path": "images/wagler-sign-exterior.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-sign-exterior.jpg",
-    "type": "image",
-    "size": 156968,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "wagler-sign-exterior.jpg",
-    "path": "uploads/wagler-sign-exterior.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-sign-exterior.jpg",
-    "type": "image",
-    "size": 156968,
-    "ext": "jpg",
-    "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
-  },
-  {
-    "name": "interstate-batteries.png",
-    "path": "images/brands/interstate-batteries.png",
-    "url": "https://waglerlawnequipment.com/images/brands/interstate-batteries.png",
-    "type": "image",
-    "size": 132433,
-    "ext": "png",
-    "alt": "Interstate Batteries logo"
-  },
-  {
-    "name": "interstate-batteries.png",
-    "path": "uploads/manufacturer logos/interstate-batteries.png",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/interstate-batteries.png",
-    "type": "image",
-    "size": 132433,
-    "ext": "png",
-    "alt": "Interstate Batteries logo"
-  },
-  {
-    "name": "favicon.png",
-    "path": "images/favicon.png",
-    "url": "https://waglerlawnequipment.com/images/favicon.png",
-    "type": "image",
-    "size": 130514,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-favicon.png",
-    "path": "uploads/wagler-favicon.png",
-    "url": "https://waglerlawnequipment.com/uploads/wagler-favicon.png",
-    "type": "image",
-    "size": 130514,
-    "ext": "png",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "wagler-secondary-logo.jpg",
-    "path": "images/wagler-secondary-logo.jpg",
-    "url": "https://waglerlawnequipment.com/images/wagler-secondary-logo.jpg",
-    "type": "image",
-    "size": 111312,
-    "ext": "jpg",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "Wagler-Secondary-Logo.jpg",
-    "path": "uploads/Wagler-Secondary-Logo.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/Wagler-Secondary-Logo.jpg",
-    "type": "image",
-    "size": 111312,
-    "ext": "jpg",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "Wagler-Secondary-Logo-bde1e99a.jpg",
-    "path": "uploads/images/Wagler-Secondary-Logo-bde1e99a.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/Wagler-Secondary-Logo-bde1e99a.jpg",
-    "type": "image",
-    "size": 111312,
-    "ext": "jpg",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "Wagler-Secondary-Logo.jpg",
-    "path": "uploads/images/Wagler-Secondary-Logo.jpg",
-    "url": "https://waglerlawnequipment.com/uploads/images/Wagler-Secondary-Logo.jpg",
-    "type": "image",
-    "size": 111312,
-    "ext": "jpg",
-    "alt": "Wagler Lawn Equipment logo"
-  },
-  {
-    "name": "simpson.png",
-    "path": "images/brands/simpson.png",
-    "url": "https://waglerlawnequipment.com/images/brands/simpson.png",
-    "type": "image",
-    "size": 63266,
-    "ext": "png",
-    "alt": "Simpson logo"
-  },
-  {
-    "name": "simpson-logo.png",
-    "path": "uploads/manufacturer logos/simpson-logo.png",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/simpson-logo.png",
-    "type": "image",
-    "size": 63266,
-    "ext": "png",
-    "alt": "Simpson logo"
-  },
-  {
-    "name": "wolverine.png",
-    "path": "images/brands/wolverine.png",
-    "url": "https://waglerlawnequipment.com/images/brands/wolverine.png",
-    "type": "image",
-    "size": 59296,
-    "ext": "png",
-    "alt": "Wolverine logo"
-  },
-  {
-    "name": "wolverine.png",
-    "path": "uploads/manufacturer logos/wolverine.png",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/wolverine.png",
-    "type": "image",
-    "size": 59296,
-    "ext": "png",
-    "alt": "Wolverine logo"
-  },
-  {
-    "name": "draw-784cee50-485b-4995-a94c-c9eb468c1ced.png",
-    "path": "uploads/draw-784cee50-485b-4995-a94c-c9eb468c1ced.png",
-    "url": "https://waglerlawnequipment.com/uploads/draw-784cee50-485b-4995-a94c-c9eb468c1ced.png",
-    "type": "image",
-    "size": 37941,
-    "ext": "png",
-    "alt": ""
-  },
-  {
-    "name": "bcs.png",
-    "path": "images/brands/bcs.png",
-    "url": "https://waglerlawnequipment.com/images/brands/bcs.png",
-    "type": "image",
-    "size": 28608,
-    "ext": "png",
-    "alt": "BCS logo"
-  },
-  {
-    "name": "bcs.png",
-    "path": "uploads/manufacturer logos/bcs.png",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/bcs.png",
-    "type": "image",
-    "size": 28608,
-    "ext": "png",
-    "alt": "BCS logo"
-  },
-  {
-    "name": "kawasaki.png",
-    "path": "images/brands/kawasaki.png",
-    "url": "https://waglerlawnequipment.com/images/brands/kawasaki.png",
-    "type": "image",
-    "size": 20185,
-    "ext": "png",
-    "alt": "Kawasako Parts Nation logo"
-  },
-  {
-    "name": "kawasaki.png",
-    "path": "uploads/manufacturer logos/kawasaki.png",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/kawasaki.png",
-    "type": "image",
-    "size": 20185,
-    "ext": "png",
-    "alt": "Kawasaki Parts Nation logo"
-  },
-  {
-    "name": "hustler.svg",
-    "path": "images/brands/hustler.svg",
-    "url": "https://waglerlawnequipment.com/images/brands/hustler.svg",
-    "type": "image",
-    "size": 17998,
-    "ext": "svg",
-    "alt": "Hustler logo"
-  },
-  {
-    "name": "hustler.svg",
-    "path": "uploads/manufacturer logos/hustler.svg",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/hustler.svg",
-    "type": "image",
-    "size": 17998,
-    "ext": "svg",
-    "alt": "Hustler logo"
-  },
-  {
-    "name": "sidekick-logo-368w.webp",
-    "path": "sidekick-logo-368w.webp",
-    "url": "https://waglerlawnequipment.com/sidekick-logo-368w.webp",
-    "type": "image",
-    "size": 6674,
-    "ext": "webp",
-    "alt": "Sidekick products logo"
-  },
-  {
-    "name": "powerhorse.svg",
-    "path": "images/brands/powerhorse.svg",
-    "url": "https://waglerlawnequipment.com/images/brands/powerhorse.svg",
-    "type": "image",
-    "size": 3911,
-    "ext": "svg",
-    "alt": "Powerhorse logo"
-  },
-  {
-    "name": "powerhorse.svg",
-    "path": "uploads/manufacturer logos/powerhorse.svg",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/powerhorse.svg",
-    "type": "image",
-    "size": 3911,
-    "ext": "svg",
-    "alt": "Powerhorse logo"
-  },
-  {
-    "name": "stihl.svg",
-    "path": "uploads/stihl.svg",
-    "url": "https://waglerlawnequipment.com/uploads/stihl.svg",
-    "type": "image",
-    "size": 1403,
-    "ext": "svg",
-    "alt": "Stihl logo"
-  },
-  {
-    "name": "stihl.svg",
-    "path": "images/brands/stihl.svg",
-    "url": "https://waglerlawnequipment.com/images/brands/stihl.svg",
-    "type": "image",
-    "size": 1381,
-    "ext": "svg",
-    "alt": "Stihl logo"
-  },
-  {
-    "name": "stihl-logo.svg",
-    "path": "uploads/manufacturer logos/stihl-logo.svg",
-    "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/stihl-logo.svg",
-    "type": "image",
-    "size": 1202,
-    "ext": "svg",
-    "alt": ""
-  }
+    {
+        "name": "wagler-hero-1.jpg",
+        "path": "images/wagler-hero-1.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-hero-1.jpg",
+        "type": "image",
+        "size": 688377,
+        "ext": "jpg",
+        "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-hero-1.jpg",
+        "path": "uploads/wagler-hero-1.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/wagler-hero-1.jpg",
+        "type": "image",
+        "size": 688377,
+        "ext": "jpg",
+        "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-hero-2.jpg",
+        "path": "images/wagler-hero-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-hero-2.jpg",
+        "type": "image",
+        "size": 645744,
+        "ext": "jpg",
+        "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-hero-2.jpg",
+        "path": "uploads/images/wagler-hero-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-hero-2.jpg",
+        "type": "image",
+        "size": 645744,
+        "ext": "jpg",
+        "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-logo.png",
+        "path": "images/wagler-logo.png",
+        "url": "https://waglerlawnequipment.com/images/wagler-logo.png",
+        "type": "image",
+        "size": 601902,
+        "ext": "png",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "wagler-repair-2.jpg",
+        "path": "images/wagler-repair-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-repair-2.jpg",
+        "type": "image",
+        "size": 351412,
+        "ext": "jpg",
+        "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-repair-2.jpg",
+        "path": "uploads/images/wagler-repair-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-2.jpg",
+        "type": "image",
+        "size": 351412,
+        "ext": "jpg",
+        "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-repair-3.jpg",
+        "path": "images/wagler-repair-3.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-repair-3.jpg",
+        "type": "image",
+        "size": 339464,
+        "ext": "jpg",
+        "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-repair-3.jpg",
+        "path": "uploads/images/wagler-repair-3.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-3.jpg",
+        "type": "image",
+        "size": 339464,
+        "ext": "jpg",
+        "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-leaf-blower-2.jpg",
+        "path": "images/wagler-leaf-blower-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-leaf-blower-2.jpg",
+        "type": "image",
+        "size": 330351,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-leaf-blower-2.jpg",
+        "path": "uploads/images/wagler-leaf-blower-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-leaf-blower-2.jpg",
+        "type": "image",
+        "size": 330351,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-repair-1.jpg",
+        "path": "images/wagler-repair-1.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-repair-1.jpg",
+        "type": "image",
+        "size": 329471,
+        "ext": "jpg",
+        "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-repair-1.jpg",
+        "path": "uploads/images/wagler-repair-1.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-repair-1.jpg",
+        "type": "image",
+        "size": 329471,
+        "ext": "jpg",
+        "alt": "A repair of lawn equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-service-desk.jpg",
+        "path": "images/wagler-service-desk.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-service-desk.jpg",
+        "type": "image",
+        "size": 314326,
+        "ext": "jpg",
+        "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-service-desk.jpg",
+        "path": "uploads/wagler-service-desk.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/wagler-service-desk.jpg",
+        "type": "image",
+        "size": 314326,
+        "ext": "jpg",
+        "alt": "The interior of Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-riding-mowers.jpg",
+        "path": "images/wagler-riding-mowers.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-riding-mowers.jpg",
+        "type": "image",
+        "size": 298173,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-riding-mowers.jpg",
+        "path": "uploads/images/wagler-riding-mowers.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-riding-mowers.jpg",
+        "type": "image",
+        "size": 298173,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-batteries.jpg",
+        "path": "images/wagler-batteries.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-batteries.jpg",
+        "type": "image",
+        "size": 295591,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-batteries.jpg",
+        "path": "uploads/images/wagler-batteries.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-batteries.jpg",
+        "type": "image",
+        "size": 295591,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-chainsaws-shelf.jpg",
+        "path": "images/wagler-chainsaws-shelf.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-chainsaws-shelf.jpg",
+        "type": "image",
+        "size": 292876,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-chainsaws.jpg",
+        "path": "uploads/images/wagler-chainsaws.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-chainsaws.jpg",
+        "type": "image",
+        "size": 292876,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-riding-mowers-2.jpg",
+        "path": "images/wagler-riding-mowers-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-riding-mowers-2.jpg",
+        "type": "image",
+        "size": 283141,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-riding-mowers-2.jpg",
+        "path": "uploads/images/wagler-riding-mowers-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-riding-mowers-2.jpg",
+        "type": "image",
+        "size": 283141,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-trimmers-2.jpg",
+        "path": "images/wagler-trimmers-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-trimmers-2.jpg",
+        "type": "image",
+        "size": 281682,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-trimmers-2.jpg",
+        "path": "uploads/images/wagler-trimmers-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-2.jpg",
+        "type": "image",
+        "size": 281682,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-parts.jpg",
+        "path": "images/wagler-parts.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-parts.jpg",
+        "type": "image",
+        "size": 280038,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-parts.jpg",
+        "path": "uploads/images/wagler-parts.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-parts.jpg",
+        "type": "image",
+        "size": 280038,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-chainsaws.jpg",
+        "path": "images/wagler-chainsaws.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-chainsaws.jpg",
+        "type": "image",
+        "size": 265601,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-trimmers-3.jpg",
+        "path": "images/wagler-trimmers-3.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-trimmers-3.jpg",
+        "type": "image",
+        "size": 253047,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-trimmers-3.jpg",
+        "path": "uploads/images/wagler-trimmers-3.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers-3.jpg",
+        "type": "image",
+        "size": 253047,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-trimmers.jpg",
+        "path": "images/wagler-trimmers.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-trimmers.jpg",
+        "type": "image",
+        "size": 252368,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-trimmers.jpg",
+        "path": "uploads/images/wagler-trimmers.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-trimmers.jpg",
+        "type": "image",
+        "size": 252368,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-parts-2.jpg",
+        "path": "images/wagler-parts-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-parts-2.jpg",
+        "type": "image",
+        "size": 252255,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-parts-2.jpg",
+        "path": "uploads/images/wagler-parts-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-parts-2.jpg",
+        "type": "image",
+        "size": 252255,
+        "ext": "jpg",
+        "alt": "Rows of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "grass-element.png",
+        "path": "images/grass-element.png",
+        "url": "https://waglerlawnequipment.com/images/grass-element.png",
+        "type": "image",
+        "size": 244438,
+        "ext": "png",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "grass-element.png",
+        "path": "uploads/grass-element.png",
+        "url": "https://waglerlawnequipment.com/uploads/grass-element.png",
+        "type": "image",
+        "size": 244438,
+        "ext": "png",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "wagler-belts.jpg",
+        "path": "images/wagler-belts.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-belts.jpg",
+        "type": "image",
+        "size": 222423,
+        "ext": "jpg",
+        "alt": "Repair tools of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-belts.jpg",
+        "path": "uploads/images/wagler-belts.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-belts.jpg",
+        "type": "image",
+        "size": 222423,
+        "ext": "jpg",
+        "alt": "Repair tools of lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-content.pdf",
+        "path": "uploads/wagler-content.pdf",
+        "url": "https://waglerlawnequipment.com/uploads/wagler-content.pdf",
+        "type": "doc",
+        "size": 218008,
+        "ext": "pdf",
+        "alt": ""
+    },
+    {
+        "name": "wagler-generators.jpg",
+        "path": "images/wagler-generators.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-generators.jpg",
+        "type": "image",
+        "size": 217204,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-generators.jpg",
+        "path": "uploads/images/wagler-generators.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-generators.jpg",
+        "type": "image",
+        "size": 217204,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-generators-2.jpg",
+        "path": "images/wagler-generators-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-generators-2.jpg",
+        "type": "image",
+        "size": 196295,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-generators-2.jpg",
+        "path": "uploads/images/wagler-generators-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-generators-2.jpg",
+        "type": "image",
+        "size": 196295,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-oil.jpg",
+        "path": "images/wagler-oil.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-oil.jpg",
+        "type": "image",
+        "size": 184771,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-oil.jpg",
+        "path": "uploads/images/wagler-oil.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-oil.jpg",
+        "type": "image",
+        "size": 184771,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-exterior-2.jpg",
+        "path": "images/wagler-exterior-2.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-exterior-2.jpg",
+        "type": "image",
+        "size": 184206,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-exterior-2.jpg",
+        "path": "uploads/images/wagler-exterior-2.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-exterior-2.jpg",
+        "type": "image",
+        "size": 184206,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-lawn-mowers.jpg",
+        "path": "images/wagler-lawn-mowers.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-lawn-mowers.jpg",
+        "type": "image",
+        "size": 169382,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-lawn-mowers.jpg",
+        "path": "uploads/images/wagler-lawn-mowers.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-lawn-mowers.jpg",
+        "type": "image",
+        "size": 169382,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-kawasaki-sign.jpg",
+        "path": "images/wagler-kawasaki-sign.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-kawasaki-sign.jpg",
+        "type": "image",
+        "size": 165200,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-kawasaki-sign.jpg",
+        "path": "uploads/images/wagler-kawasaki-sign.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/wagler-kawasaki-sign.jpg",
+        "type": "image",
+        "size": 165200,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-sign-exterior.jpg",
+        "path": "images/wagler-sign-exterior.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-sign-exterior.jpg",
+        "type": "image",
+        "size": 156968,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "wagler-sign-exterior.jpg",
+        "path": "uploads/wagler-sign-exterior.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/wagler-sign-exterior.jpg",
+        "type": "image",
+        "size": 156968,
+        "ext": "jpg",
+        "alt": "Lawn and mowing equipment at Wagler Lawn Equipment store in Washington, IN."
+    },
+    {
+        "name": "interstate-batteries.png",
+        "path": "images/brands/interstate-batteries.png",
+        "url": "https://waglerlawnequipment.com/images/brands/interstate-batteries.png",
+        "type": "image",
+        "size": 132433,
+        "ext": "png",
+        "alt": "Interstate Batteries logo"
+    },
+    {
+        "name": "interstate-batteries.png",
+        "path": "uploads/manufacturer logos/interstate-batteries.png",
+        "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/interstate-batteries.png",
+        "type": "image",
+        "size": 132433,
+        "ext": "png",
+        "alt": "Interstate Batteries logo"
+    },
+    {
+        "name": "favicon.png",
+        "path": "images/favicon.png",
+        "url": "https://waglerlawnequipment.com/images/favicon.png",
+        "type": "image",
+        "size": 130514,
+        "ext": "png",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "wagler-secondary-logo.jpg",
+        "path": "images/wagler-secondary-logo.jpg",
+        "url": "https://waglerlawnequipment.com/images/wagler-secondary-logo.jpg",
+        "type": "image",
+        "size": 111312,
+        "ext": "jpg",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "Wagler-Secondary-Logo.jpg",
+        "path": "uploads/Wagler-Secondary-Logo.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/Wagler-Secondary-Logo.jpg",
+        "type": "image",
+        "size": 111312,
+        "ext": "jpg",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "Wagler-Secondary-Logo.jpg",
+        "path": "uploads/images/Wagler-Secondary-Logo.jpg",
+        "url": "https://waglerlawnequipment.com/uploads/images/Wagler-Secondary-Logo.jpg",
+        "type": "image",
+        "size": 111312,
+        "ext": "jpg",
+        "alt": "Wagler Lawn Equipment logo"
+    },
+    {
+        "name": "simpson.png",
+        "path": "images/brands/simpson.png",
+        "url": "https://waglerlawnequipment.com/images/brands/simpson.png",
+        "type": "image",
+        "size": 63266,
+        "ext": "png",
+        "alt": "Simpson logo"
+    },
+    {
+        "name": "wolverine.png",
+        "path": "images/brands/wolverine.png",
+        "url": "https://waglerlawnequipment.com/images/brands/wolverine.png",
+        "type": "image",
+        "size": 59296,
+        "ext": "png",
+        "alt": "Wolverine logo"
+    },
+    {
+        "name": "wolverine.png",
+        "path": "uploads/manufacturer logos/wolverine.png",
+        "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/wolverine.png",
+        "type": "image",
+        "size": 59296,
+        "ext": "png",
+        "alt": "Wolverine logo"
+    },
+    {
+        "name": "bcs.png",
+        "path": "images/brands/bcs.png",
+        "url": "https://waglerlawnequipment.com/images/brands/bcs.png",
+        "type": "image",
+        "size": 28608,
+        "ext": "png",
+        "alt": "BCS logo"
+    },
+    {
+        "name": "bcs.png",
+        "path": "uploads/manufacturer logos/bcs.png",
+        "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/bcs.png",
+        "type": "image",
+        "size": 28608,
+        "ext": "png",
+        "alt": "BCS logo"
+    },
+    {
+        "name": "kawasaki.png",
+        "path": "images/brands/kawasaki.png",
+        "url": "https://waglerlawnequipment.com/images/brands/kawasaki.png",
+        "type": "image",
+        "size": 20185,
+        "ext": "png",
+        "alt": "Kawasako Parts Nation logo"
+    },
+    {
+        "name": "kawasaki.png",
+        "path": "uploads/manufacturer logos/kawasaki.png",
+        "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/kawasaki.png",
+        "type": "image",
+        "size": 20185,
+        "ext": "png",
+        "alt": "Kawasaki Parts Nation logo"
+    },
+    {
+        "name": "hustler.svg",
+        "path": "images/brands/hustler.svg",
+        "url": "https://waglerlawnequipment.com/images/brands/hustler.svg",
+        "type": "image",
+        "size": 17998,
+        "ext": "svg",
+        "alt": "Hustler logo"
+    },
+    {
+        "name": "hustler.svg",
+        "path": "uploads/manufacturer logos/hustler.svg",
+        "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/hustler.svg",
+        "type": "image",
+        "size": 17998,
+        "ext": "svg",
+        "alt": "Hustler logo"
+    },
+    {
+        "name": "sidekick-logo-368w.webp",
+        "path": "sidekick-logo-368w.webp",
+        "url": "https://waglerlawnequipment.com/sidekick-logo-368w.webp",
+        "type": "image",
+        "size": 6674,
+        "ext": "webp",
+        "alt": "Sidekick products logo"
+    },
+    {
+        "name": "powerhorse.svg",
+        "path": "images/brands/powerhorse.svg",
+        "url": "https://waglerlawnequipment.com/images/brands/powerhorse.svg",
+        "type": "image",
+        "size": 3911,
+        "ext": "svg",
+        "alt": "Powerhorse logo"
+    },
+    {
+        "name": "powerhorse.svg",
+        "path": "uploads/manufacturer logos/powerhorse.svg",
+        "url": "https://waglerlawnequipment.com/uploads/manufacturer logos/powerhorse.svg",
+        "type": "image",
+        "size": 3911,
+        "ext": "svg",
+        "alt": "Powerhorse logo"
+    },
+    {
+        "name": "stihl.svg",
+        "path": "uploads/stihl.svg",
+        "url": "https://waglerlawnequipment.com/uploads/stihl.svg",
+        "type": "image",
+        "size": 1403,
+        "ext": "svg",
+        "alt": "Stihl logo"
+    },
+    {
+        "name": "stihl.svg",
+        "path": "images/brands/stihl.svg",
+        "url": "https://waglerlawnequipment.com/images/brands/stihl.svg",
+        "type": "image",
+        "size": 1381,
+        "ext": "svg",
+        "alt": "Stihl logo"
+    }
 ]
