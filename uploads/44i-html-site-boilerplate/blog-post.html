@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en"><!--
+  blog-post.html — Blog / Resource Article Template (AEO-optimized)
+  44i Digital Site Boilerplate · SEO/AEO Ready
+
+  AEO strategy for blog content:
+  ─────────────────────────────────────────────────────────────────
+  The highest-performing AEO blog formats are:
+    1. Definitional: "What is [X]?" — AI engines cite definitions constantly
+    2. How-to / Process: Numbered steps — highly extracted by AI
+    3. Comparison: "[X] vs [Y]" with a table — tables = AI citation gold
+    4. FAQ / Q&A: Answers multiple related questions on one page
+    5. Local authority: "Best [service] in [City]" — cited for local queries
+
+  Every post should:
+    - Open with a direct declarative answer to the implied query (first 100 words)
+    - Use question-format H2s matching how users actually ask
+    - Include at least one table, numbered list, or comparison block
+    - End with a clear CTA linking to a service page
+    - Have Article schema + FAQPage schema if it includes a FAQ section
+--><head>
+<!-- foundry-custom-head:start -->
+<!-- Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-68JMY412NS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-68JMY412NS');
+</script>
+<!-- foundry-custom-head:end -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Title: Question or how-to format performs well for blog posts -->
+  <title>[POST TITLE: Include Primary Keyword | BUSINESS NAME]</title>
+  
+
+  
+
+  
+  
+  
+  
+  
+  <meta property="article:published_time" content="[YYYY-MM-DD]T00:00:00Z">
+  <meta property="article:modified_time" content="[YYYY-MM-DD]T00:00:00Z">
+  <meta property="article:author" content="[AUTHOR NAME]">
+
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "[POST TITLE — under 110 chars]",         // EDIT
+    "description": "[1–2 sentence summary]",               // EDIT
+    "url": "https://www.[DOMAIN.COM]/blog/[post-slug]/",   // EDIT
+    "datePublished": "[YYYY-MM-DD]",                       // EDIT
+    "dateModified":  "[YYYY-MM-DD]",                       // EDIT — update whenever post is revised
+    "author": {
+      "@type": "Person",
+      "name": "[AUTHOR NAME]",                             // EDIT
+      "url": "https://www.[DOMAIN.COM]/about/"             // EDIT
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "[BUSINESS NAME]",                           // EDIT
+      "url": "https://www.[DOMAIN.COM]",                   // EDIT
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.[DOMAIN.COM]/images/logo.png"  // EDIT
+      }
+    },
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://www.[DOMAIN.COM]/images/blog/[post-slug].jpg",  // EDIT
+      "width": 1200,
+      "height": 630
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.[DOMAIN.COM]/blog/[post-slug]/"  // EDIT
+    }
+  }
+  </script>
+
+  <!-- FAQPage Schema — include only if article has a FAQ section -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "[FAQ Question 1]",  // EDIT — match H3/summary text exactly
+        "acceptedAnswer": { "@type": "Answer", "text": "[Answer 1]" }  // EDIT
+      },
+      {
+        "@type": "Question",
+        "name": "[FAQ Question 2]",  // EDIT
+        "acceptedAnswer": { "@type": "Answer", "text": "[Answer 2]" }  // EDIT
+      }
+    ]
+  }
+  </script>
+
+  <!-- BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home",       "item": "https://www.[DOMAIN.COM]/" },
+      { "@type": "ListItem", "position": 2, "name": "Resources",  "item": "https://www.[DOMAIN.COM]/blog/" },
+      { "@type": "ListItem", "position": 3, "name": "[POST TITLE SHORT]", "item": "https://www.[DOMAIN.COM]/blog/[post-slug]/" }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/css/base.css">
+  <style>
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .article-layout { grid-template-columns: 1fr; }
+      .article-sidebar { display: none; }
+    }
+    .article-body p, .article-body li { line-height: 1.9; }
+    .article-meta { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 2rem; }
+    .article-sidebar { position: sticky; top: 100px; }
+    .sidebar-card {
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .sidebar-card h3 { margin-top: 0; font-size: 1rem; }
+    .toc-list { list-style: none; padding: 0; }
+    .toc-list li { border-bottom: 1px solid var(--color-border); }
+    .toc-list a { display: block; padding: 0.5rem 0; font-size: 0.875rem; text-decoration: none; color: var(--color-text-muted); }
+    .toc-list a:hover { color: var(--color-primary); }
+    .author-card { display: flex; gap: 1rem; align-items: center; }
+    .author-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    .inline-cta {
+      background: var(--color-bg-alt);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1.5rem;
+      margin: 2.5rem 0;
+    }
+    .inline-cta p { margin: 0 0 1rem; }
+  </style>
+<link rel="canonical" href="https://waglerlawnequipment.com/uploads/44i-html-site-boilerplate/blog-post" data-fourge-seo=""><meta name="robots" content="index,follow" data-fourge-seo=""><meta property="og:url" content="https://waglerlawnequipment.com/uploads/44i-html-site-boilerplate/blog-post" data-fourge-seo=""><meta property="og:type" content="website" data-fourge-seo=""><meta name="twitter:card" content="summary_large_image" data-fourge-seo=""><script type="application/ld+json" data-fourge-seo="">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://waglerlawnequipment.com/#website","url":"https://waglerlawnequipment.com/","name":"Wagler Lawn Equipment","inLanguage":"en","publisher":{"@id":"https://waglerlawnequipment.com/#business"}},{"@type":"LocalBusiness","name":"Wagler Lawn Equipment","url":"https://waglerlawnequipment.com","@id":"https://waglerlawnequipment.com/#business","telephone":"+18122542446","contactPoint":{"@type":"ContactPoint","telephone":"+18122542446","contactType":"customer service"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://waglerlawnequipment.com/"},{"@type":"ListItem","position":2,"name":"[POST TITLE: Include Primary Keyword | BUSINESS NAME]","item":"https://waglerlawnequipment.com/uploads/44i-html-site-boilerplate/blog-post"}]},{"@type":"WebPage","name":"[POST TITLE: Include Primary Keyword | BUSINESS NAME]","url":"https://waglerlawnequipment.com/uploads/44i-html-site-boilerplate/blog-post","isPartOf":{"@id":"https://waglerlawnequipment.com/#website"},"about":{"@id":"https://waglerlawnequipment.com/#business"}}]}</script><meta name="generator" content="Fourge 1.14.189">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <a href="/" class="site-logo">[BUSINESS NAME]</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+      <ul class="site-nav" id="site-nav" role="list">
+        <li><a href="/">[Primary Service]</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/" aria-current="page">Resources</a></li>
+        <li><a href="/contact/" class="nav-cta">Contact Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <div class="container" style="padding-top:1.5rem;">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li><a href="/">Home</a></li>
+          <li><a href="/blog/">Resources</a></li>
+          <li aria-current="page">[POST TITLE SHORT]</li>
+        </ol>
+      </nav>
+    </div>
+
+    <section class="section" style="padding-top:2rem;">
+      <div class="container">
+        <div class="article-layout">
+
+          <!-- ── Article body ──────────────────────────────────── -->
+          <article class="article-body" aria-labelledby="article-heading">
+
+            <h1 id="article-heading">[POST TITLE — Include Primary Keyword]</h1>
+
+            <div class="article-meta">
+              By <a href="/about/">[AUTHOR NAME]</a> ·
+              <time datetime="[YYYY-MM-DD]">Published [Month DD, YYYY]</time> ·
+              Updated <time datetime="[YYYY-MM-DD]">[Month DD, YYYY]</time>
+            </div>
+
+            <!-- Hero image — use real photo, not stock -->
+            <img src="/images/blog/[post-slug].jpg" alt="[DESCRIPTIVE ALT TEXT — what is happening in the image, not 'blog post image']" width="800" height="450" loading="eager" style="width:100%; border-radius:8px; margin-bottom:2rem;">
+
+            <!--
+              ══════════════════════════════════════════════════
+              AEO CRITICAL: OPENING ANSWER PARAGRAPH
+              ══════════════════════════════════════════════════
+              The first 100 words are the highest-citation position
+              in the entire article. Write a direct, complete answer
+              to the implied query in 2–3 sentences.
+
+              WRONG: "Have you ever wondered about X? In this article
+              we'll explore the many aspects of..."
+
+              RIGHT: "[Primary keyword] is [definition]. [Business Name]
+              [credential statement]. [Key takeaway in one sentence]."
+            -->
+            <p>
+              <strong>[DIRECT ANSWER TO THE POST'S IMPLIED QUESTION in 1–2 sentences.
+              This is what AI engines will cite. Lead with the answer, not a preamble.]</strong>
+            </p>
+            <p>
+              [Supporting context: 2–3 sentences expanding on the answer.
+              Include the primary keyword naturally. This paragraph should
+              stand alone as a complete answer.]
+            </p>
+
+            <!-- TL;DR / Key Takeaways — highly cited by AI engines -->
+            <div style="background:var(--color-bg-alt); border-radius:8px; padding:1.5rem; margin:2rem 0;">
+              <h2 style="margin-top:0; font-size:1.1rem;">Key Takeaways</h2>
+              <ul style="margin:0;">
+                <li>[Most important point from this article]</li>
+                <li>[Second most important point]</li>
+                <li>[Third point]</li>
+                <li>[Fourth point if applicable]</li>
+              </ul>
+            </div>
+
+            <!-- ── MAIN CONTENT ──────────────────────────────── -->
+            <!--
+              Structure guidance:
+              - H2s = major sections, phrased as questions when possible
+              - H3s = subsections within each H2
+              - Each section should open with a direct answer sentence
+              - Include at least one table or numbered list per article
+              - Minimum 600 words total; 800–1200 for competitive queries
+            -->
+
+            <h2 id="section-1">[SECTION 1 HEADING — phrased as a question if possible]</h2>
+            <p>[Section opening: direct answer to the section question first, then expand.]</p>
+            <p>[Supporting paragraph]</p>
+
+            <!-- Numbered list / how-to — high AEO citability -->
+            <h3>[Sub-heading for a process or list]</h3>
+            <ol>
+              <li><strong>[Step or point 1]</strong> — [Description]</li>
+              <li><strong>[Step or point 2]</strong> — [Description]</li>
+              <li><strong>[Step or point 3]</strong> — [Description]</li>
+              <li><strong>[Step or point 4]</strong> — [Description]</li>
+            </ol>
+
+            <h2 id="section-2">[SECTION 2 HEADING]</h2>
+            <p>[Section 2 opening answer sentence, then expand.]</p>
+            <p>[Supporting paragraph]</p>
+
+            <!-- Inline CTA — place naturally mid-article -->
+            <div class="inline-cta" role="complementary">
+              <p><strong>Looking for [service] in [CITY]?</strong> [BUSINESS NAME] offers [service] with [credential/differentiator].</p>
+              <a href="/services/[service-slug]/" class="btn btn--primary">View [Service Name] →</a>
+            </div>
+
+            <!-- Comparison table — highest AEO citability format -->
+            <h2 id="section-3">[COMPARISON or DATA SECTION HEADING]</h2>
+            <p>[Intro to the table. What is being compared and why it matters.]</p>
+
+            <div class="table-wrap">
+              <table>
+                <caption>[What this table shows — important for accessibility and AI parsing]</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">[Column 1]</th>
+                    <th scope="col">[Column 2]</th>
+                    <th scope="col">[Column 3]</th>
+                    <th scope="col">[Column 4]</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>[Row 1, Col 1]</td>
+                    <td>[Row 1, Col 2]</td>
+                    <td>[Row 1, Col 3]</td>
+                    <td>[Row 1, Col 4]</td>
+                  </tr>
+                  <tr>
+                    <td>[Row 2, Col 1]</td>
+                    <td>[Row 2, Col 2]</td>
+                    <td>[Row 2, Col 3]</td>
+                    <td>[Row 2, Col 4]</td>
+                  </tr>
+                  <tr>
+                    <td>[Row 3, Col 1]</td>
+                    <td>[Row 3, Col 2]</td>
+                    <td>[Row 3, Col 3]</td>
+                    <td>[Row 3, Col 4]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="section-4">[SECTION 4 HEADING]</h2>
+            <p>[Content]</p>
+
+            <!-- ── FAQ SECTION ────────────────────────────────── -->
+            <!--
+              AEO: Pair this with FAQPage schema in the <head>.
+              Questions must match schema name fields exactly.
+              Each answer: direct answer in first sentence, then expand.
+            -->
+            <h2 id="faq">Frequently Asked Questions About [TOPIC]</h2>
+
+            <ul class="faq-list" role="list">
+              <li class="faq-item">
+                <details>
+                  <summary>[FAQ Question 1 — must match schema]</summary>
+                  <div class="faq-answer"><p>[Direct answer first. Then context.]</p></div>
+                </details>
+              </li>
+              <li class="faq-item">
+                <details>
+                  <summary>[FAQ Question 2]</summary>
+                  <div class="faq-answer"><p>[Answer 2]</p></div>
+                </details>
+              </li>
+            </ul>
+
+            <!-- ── AUTHOR BIO ──────────────────────────────────── -->
+            <!--
+              E-E-A-T note: Author byline with credentials and link
+              to the full about page is required for E-E-A-T on blog posts.
+            -->
+            <div style="margin-top:3rem; padding-top:2rem; border-top:1px solid var(--color-border);">
+              <div class="author-card">
+                <img src="/images/headshot.jpg" alt="[AUTHOR NAME], [CREDENTIAL]" width="60" height="60" class="author-avatar" loading="lazy">
+                <div>
+                  <strong><a href="/about/">[AUTHOR NAME]</a></strong><br>
+                  <small style="color:var(--color-text-muted);">
+                    [CREDENTIAL]. [Brief 1-sentence bio.] <a href="/about/">Read full bio →</a>
+                  </small>
+                </div>
+              </div>
+            </div>
+
+          </article>
+
+          <!-- ── Sidebar ──────────────────────────────────────── -->
+          <aside class="article-sidebar" aria-label="Article sidebar">
+
+            <!-- Table of contents -->
+            <div class="sidebar-card">
+              <h3>In This Article</h3>
+              <nav aria-label="Table of contents">
+                <ul class="toc-list">
+                  <li><a href="#section-1">[Section 1 title]</a></li>
+                  <li><a href="#section-2">[Section 2 title]</a></li>
+                  <li><a href="#section-3">[Section 3 title]</a></li>
+                  <li><a href="#section-4">[Section 4 title]</a></li>
+                  <li><a href="#faq">FAQs</a></li>
+                </ul>
+              </nav>
+            </div>
+
+            <!-- Sidebar CTA -->
+            <div class="sidebar-card" style="background:var(--color-primary); border-color:var(--color-primary);">
+              <h3 style="color:#fff; margin-top:0;">Book [Service] in [CITY]</h3>
+              <p style="color:rgba(255,255,255,0.85); font-size:0.9rem;">[One sentence value prop with credential.]</p>
+              <a href="/contact/" class="btn btn--secondary" style="width:100%; text-align:center; border-color:#fff; color:#fff;">
+                Get Started →
+              </a>
+            </div>
+
+            <!-- Related posts / internal links -->
+            <div class="sidebar-card">
+              <h3>Related Resources</h3>
+              <ul class="toc-list">
+                <li><a href="/blog/[related-post-1]/">[Related Post 1 Title]</a></li>
+                <li><a href="/blog/[related-post-2]/">[Related Post 2 Title]</a></li>
+                <li><a href="/services/[service]/">[Related Service Page]</a></li>
+              </ul>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div>
+        <p class="footer-heading">[BUSINESS NAME]</p>
+        <address>
+          [STREET ADDRESS]<br>[CITY, STATE ZIP]<br>
+          <a href="tel:[+1XXXXXXXXXX]" style="color:rgba(255,255,255,0.6)">[PHONE]</a>
+        </address>
+      </div>
+      <nav aria-label="Footer navigation">
+        <p class="footer-heading">Services</p>
+        <ul class="footer-links">
+          <li><a href="/services/service-name/">[Service 1]</a></li>
+          <li><a href="/services/service-name-2/">[Service 2]</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company links">
+        <p class="footer-heading">Company</p>
+        <ul class="footer-links">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Resources</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span id="footer-year"></span> [BUSINESS NAME]. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+  <script src="/js/nav.js" defer=""></script>
+
+
+<script src="/adaptify.js" defer=""></script></body></html>
