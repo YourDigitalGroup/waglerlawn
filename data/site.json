@@ -1,16 +1,36 @@
 {
-  "name": "Site Name",
+  "name": "Wagler Lawn Equipment",
   "tagline": "",
   "logo": "",
   "favicon": "",
-  "phone": "",
+  "phone": "+18122542446",
   "email": "",
-  "website": "",
+  "website": "https://waglerlawnequipment.com/",
   "notifyEmail": "",
-  "address": { "street": "", "city": "", "state": "", "zip": "", "country": "US" },
-  "hours": { "weekday": "", "saturday": "", "sunday": "" },
-  "social": { "facebook": "", "twitter": "", "linkedin": "", "instagram": "", "youtube": "" },
-  "colors": { "primary": "#2D4A2D", "accent": "#4A7A4A", "green": "#5C8E5C" },
+  "address": {
+    "street": "",
+    "city": "",
+    "state": "",
+    "zip": "",
+    "country": "US"
+  },
+  "hours": {
+    "weekday": "",
+    "saturday": "",
+    "sunday": ""
+  },
+  "social": {
+    "facebook": "",
+    "twitter": "",
+    "linkedin": "",
+    "instagram": "",
+    "youtube": ""
+  },
+  "colors": {
+    "primary": "#2D4A2D",
+    "accent": "#4A7A4A",
+    "green": "#5C8E5C"
+  },
   "nav": [],
   "apiUrl": "",
   "apiToken": "",
@@ -18,5 +38,32 @@
     "domain": "mg.example.com",
     "from": "postmaster@mg.example.com"
   },
-  "github": { "repo": "YOUR_ORG/YOUR_REPO", "branch": "main" }
+  "github": {
+    "repo": "YOUR_ORG/YOUR_REPO",
+    "branch": "main"
+  },
+  "analytics": {
+    "custom": {
+      "funcHead": "",
+      "funcBody": "",
+      "anHead": "<!-- Google tag (gtag.js) -->\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-68JMY412NS\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-68JMY412NS');\n</script>",
+      "anBody": "",
+      "mktHead": "",
+      "mktBody": ""
+    }
+  },
+  "brand": {
+    "primary": "#052942",
+    "secondary": "#c8531e"
+  },
+  "eventsRuntimeSweptVersion": "1.14.164",
+  "postsRuntimeSweptVersion": 4,
+  "generatorTagSwept": true,
+  "recaptcha": {
+    "siteKey": "",
+    "hasSecret": false,
+    "enabled": false,
+    "version": "v3",
+    "threshold": 0.8
+  }
 }
